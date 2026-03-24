@@ -1,0 +1,9 @@
+groq
+feedparser
+requests
+beautifulsoup4
+pandas
+openpyxl
+rich
+schedule
+python-dotenv
