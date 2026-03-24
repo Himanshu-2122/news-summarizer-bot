@@ -1,3 +1,4 @@
+import os  # ✅ ADD THIS
 from datetime import datetime
 
 import pandas as pd
@@ -25,7 +26,10 @@ def display_results(summaries: list[dict], category: str):
         }.get(s["sentiment"], s["sentiment"])
 
         table.add_row(
-            s["title"][:80], s["summary"][:150], s["category"], s["sentiment"]
+            s["title"][:80],
+            s["summary"][:150],
+            s["category"],
+            s["sentiment"],
         )
 
     console.print(table)
@@ -33,6 +37,9 @@ def display_results(summaries: list[dict], category: str):
 
 def save_to_excel(all_results: dict, output_file: str):
     """Saare results Excel mein save karo"""
+
+    # ✅ FIX 1: Ensure directory exists
+    os.makedirs(os.path.dirname(output_file), exist_ok=True)
 
     rows = []
     for feed_category, summaries in all_results.items():
@@ -51,8 +58,15 @@ def save_to_excel(all_results: dict, output_file: str):
                 }
             )
 
+    # ✅ FIX 2: Handle empty data (VERY IMPORTANT)
+    if not rows:
+        console.print("[bold yellow]⚠️ No data to save[/bold yellow]")
+        return
+
     df = pd.DataFrame(rows)
+
     df.to_excel(output_file, index=False)
+
     console.print(
         f"\n[bold green]✓ Saved {len(rows)} summaries → {output_file}[/bold green]"
     )
