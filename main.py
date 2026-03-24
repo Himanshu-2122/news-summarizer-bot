@@ -6,7 +6,7 @@ from modules.cleaner import clean_text, is_valid_article
 from modules.fetcher import fetch_rss_articles
 from modules.output import display_results, save_to_excel
 from modules.summarizer import summarize_all
-from modules.telegram_bot import send_feed_digest  # ✅ naya import
+from modules.telegram_bot import send_feed_digest
 from rich.console import Console
 from rich.panel import Panel
 
@@ -41,18 +41,11 @@ def run_pipeline():
 
     save_to_excel(all_results, OUTPUT_FILE)
 
-    # ✅ Telegram pe bhejo
     console.print("\n[bold cyan]📱 Telegram pe digest bhej raha hoon...[/bold cyan]")
     send_feed_digest(all_results)
 
     console.print("\n[bold green]✅ Pipeline complete![/bold green]")
 
 
+# ✅ Sirf EK baar — GitHub Actions khud schedule karega
 run_pipeline()
-
-schedule.every(2).hours.do(run_pipeline)
-console.print("\n[dim]⏰ Bot running... next refresh in 2 hours.[/dim]\n")
-
-while True:
-    schedule.run_pending()
-    time.sleep(60)
